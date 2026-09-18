@@ -654,14 +654,233 @@
         .rank-3 { background: #fed7aa; color: #9a3412; }
         .rank-normal { background: #f1f5f9; color: #64748b; }
 
+        /* =========================================================
+           PYRAMID / INVERTED PYRAMID STRUCTURAL ANALYSIS STYLES
+           ========================================================= */
+        .pyramid-archetype-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .archetype-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .archetype-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .archetype-card.card-leading { border-top-color: #10b981; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 40px); }
+        .archetype-card.card-balanced { border-top-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 40px); }
+        .archetype-card.card-transitional { border-top-color: #6366f1; background: linear-gradient(180deg, #eef2ff 0%, #ffffff 40px); }
+        .archetype-card.card-inverted { border-top-color: #ef4444; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 40px); }
+
+        .archetype-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .archetype-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .archetype-ratio {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .archetype-desc {
+            font-size: 11.5px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .pyramid-controls-bar {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .pyramid-filters-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-tab-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .btn-pyramid-tab {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-pyramid-tab:hover {
+            background: #e2e8f0;
+            color: var(--primary-dark);
+        }
+        .btn-pyramid-tab.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pyramid-filters-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .segmented-control {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            gap: 2px;
+        }
+        .btn-seg {
+            background: transparent;
+            border: none;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-seg.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .sort-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .sort-control select {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+            font-size: 12px;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+        .sort-control select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Pyramid Table Specifics */
+        .pyramid-table th {
+            position: sticky;
+            top: 0;
+            background: #f1f5f9;
+            z-index: 2;
+        }
+        .pyramid-ratio-bar-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            width: 100%;
+        }
+        .pyramid-ratio-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .pyramid-ratio-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+        .fill-high { background: linear-gradient(90deg, #10b981, #0284c7); }
+        .fill-p3 { background: linear-gradient(90deg, #94a3b8, #64748b); }
+        .pyramid-ratio-text {
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .badge-leading { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-balanced { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+        .badge-transitional { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+        .badge-inverted { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .tier-pills-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+        .tier-pill {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .tier-sp { background: #fef3c7; color: #b45309; }
+        .tier-p1 { background: #dcfce7; color: #15803d; }
+        .tier-p2 { background: #e0f2fe; color: #0369a1; }
+        .tier-p3 { background: #f1f5f9; color: #64748b; }
+        .tier-micro { background: #f3e8ff; color: #7e22ce; }
+
         @media (max-width: 1280px) {
             .year-row-8 { grid-template-columns: repeat(4, 1fr); }
-            .layout-grid-2, .layout-grid-3 { grid-template-columns: 1fr; }
+            .layout-grid-2, .layout-grid-3, .pyramid-archetype-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 768px) {
             .year-row-8 { grid-template-columns: repeat(2, 1fr); }
             .prize-grid { grid-template-columns: repeat(2, 1fr); }
+            .pyramid-archetype-grid { grid-template-columns: 1fr; }
+            .pyramid-controls-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+            .pyramid-filters-left, .pyramid-filters-right { width: 100%; justify-content: center; }
+            .segmented-control { display: flex; width: 100%; }
+            .segmented-control .btn-seg { flex: 1; text-align: center; font-size: 10.5px; padding: 6px 3px; }
             body { padding: 10px 6px; }
             header { padding: 16px; }
             h1 { font-size: 19px; }
@@ -1286,6 +1505,133 @@
                     <div class="card-tag">历年获奖趋势 • 包含六大行、浦发、招商、银联等</div>
                 </div>
                 <div id="chartOrgTrends" class="chart-box"></div>
+            </div>
+
+            <!-- Section: 15-Year Historical Award Structure & Pyramid/Inverted Pyramid Panorama Analysis -->
+            <div class="card" style="margin-bottom: 16px;" id="secPyramidAnalysis">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🏛️ 金发奖十五年历史获奖结构分布与金字塔/倒金字塔特征全景分析</span>
+                    </div>
+                    <div class="card-tag">双维兼备 • 15年总获奖体量与各级结构形态同屏并列洞察</div>
+                </div>
+
+                <!-- 4 Archetype Diagnostic Cards -->
+                <div class="pyramid-archetype-grid">
+                    <div class="archetype-card card-leading">
+                        <div class="archetype-header">
+                            <span class="archetype-badge badge-leading">👑 高阶绝对引领型 / 航母级基座</span>
+                            <span class="archetype-ratio">高阶占比 > 60%</span>
+                        </div>
+                        <div class="archetype-desc">
+                            <strong>典型代表</strong>：工商银行 (77.7%)、建设银行 (64.4%)、农业银行 (60.5%)。<br/>
+                            <strong>结构特征</strong>：二等奖构成坚固超大“腹部”，一等/特等高频产出（工行达18项、建行11项、农行11项）。申报项目几乎全部为全行级核心技术重构、国家级技术标准或自主分布式底座，战略工程占据行业统领地位。
+                        </div>
+                    </div>
+
+                    <div class="archetype-card card-balanced">
+                        <div class="archetype-header">
+                            <span class="archetype-badge badge-balanced">⚖️ 稳健均衡中枢型 / 骨干领航</span>
+                            <span class="archetype-ratio">高阶占比 50% ~ 55%</span>
+                        </div>
+                        <div class="archetype-desc">
+                            <strong>典型代表</strong>：中国银行 (55.6%)、外汇交易中心 (54.5%)、中国银联 (51.2%)、招商银行 (50.0%)、人民银行 (50.0%)。<br/>
+                            <strong>结构特征</strong>：高阶奖项与三等基座呈现健康的“五五对开”，中高端硬核突破（如跨国多活、转接清算算法、零售轻型科技）与基层业务敏捷创新并驾齐驱，创新生态韧性极强。
+                        </div>
+                    </div>
+
+                    <div class="archetype-card card-transitional">
+                        <div class="archetype-header">
+                            <span class="archetype-badge badge-transitional">🔄 平缓过渡推进型 / 骨干蓄势</span>
+                            <span class="archetype-ratio">高阶占比 40% ~ 48%</span>
+                        </div>
+                        <div class="archetype-desc">
+                            <strong>典型代表</strong>：中信银行 (47.3%)、民生银行 (45.7%)、平安银行 (41.2%)、交通银行 (40.6%)、光大银行 (40.0%)。<br/>
+                            <strong>结构特征</strong>：以二等奖（占35%~45%）为中枢骨干，具备扎实的重大工程攻坚能力；正积极攻克一等奖与颠覆性战略工程，整体形态平缓过渡，上升通道顺畅。
+                        </div>
+                    </div>
+
+                    <div class="archetype-card card-inverted">
+                        <div class="archetype-header">
+                            <span class="archetype-badge badge-inverted">⚠️ 典型倒金字塔 / 碎片化偏重型</span>
+                            <span class="archetype-ratio">三等奖占比 60% ~ 78%+</span>
+                        </div>
+                        <div class="archetype-desc">
+                            <strong>典型代表</strong>：浦发银行 (三等71.4%)、广发银行 (71.1%)、浙商银行 (68.8%)、兴业银行 (67.3%)、华夏银行 (62.7%)、恒丰银行 (77.8%)。<br/>
+                            <strong>结构特征</strong>：<strong>“底座极度膨胀、中高阶严重断层”</strong>。15年间一等奖为零或仅有1项，申报大量集中于部门级或分散战术微调项目，暴露出长期以来科技立项碎片化、缺乏颠覆性战略重器的深层短板。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls Bar -->
+                <div class="pyramid-controls-bar">
+                    <div class="pyramid-filters-left">
+                        <div class="filter-tab-group" id="pyramidOrgGroupTabs">
+                            <button class="btn-pyramid-tab active" data-filter="ALL" onclick="filterPyramidGroup('ALL')">全部参评重点银行与机构 (29家)</button>
+                            <button class="btn-pyramid-tab" data-filter="BIG6" onclick="filterPyramidGroup('BIG6')">国有大型商业银行 (6家)</button>
+                            <button class="btn-pyramid-tab" data-filter="SHARE" onclick="filterPyramidGroup('SHARE')">全国性股份制银行 (12家)</button>
+                            <button class="btn-pyramid-tab" data-filter="INFRA" onclick="filterPyramidGroup('INFRA')">央行直属与政策/基建 (7家)</button>
+                            <button class="btn-pyramid-tab" data-filter="CITY" onclick="filterPyramidGroup('CITY')">头部城商行对照组 (4家)</button>
+                        </div>
+                    </div>
+
+                    <div class="pyramid-filters-right">
+                        <!-- Mode toggle: Dual panoramic vs 100% stacked ratio vs absolute counts -->
+                        <div class="segmented-control">
+                            <button class="btn-seg active" id="btnPyramidDual" onclick="setPyramidMode('dual')">📊 规模与结构兼备 (双联全景图)</button>
+                            <button class="btn-seg" id="btnPyramidRatio" onclick="setPyramidMode('ratio')">📐 100% 相对结构占比 (纯形态分析)</button>
+                            <button class="btn-seg" id="btnPyramidCount" onclick="setPyramidMode('count')">📈 绝对数量堆叠分布 (纯规模体量)</button>
+                        </div>
+
+                        <!-- Sort select -->
+                        <div class="sort-control">
+                            <label for="pyramidSortSelect">排序方式：</label>
+                            <select id="pyramidSortSelect" onchange="changePyramidSort(this.value)">
+                                <option value="highPct_desc">高阶奖项占比从高到低 (正金字塔 ➔ 倒金字塔)</option>
+                                <option value="highPct_asc">高阶奖项占比从低到高 (倒金字塔优先)</option>
+                                <option value="total_desc">15年总获奖数从多到少 (规模体量优先)</option>
+                                <option value="score_desc">科技加权综合积分从高到低</option>
+                                <option value="p3Pct_desc">三等奖占比从高到低 (底层膨胀度)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ECharts Container -->
+                <div id="chartPyramidDist" style="width: 100%; min-height: 480px; margin-top: 10px;"></div>
+
+                <!-- Comprehensive Analysis Table Header -->
+                <div class="section-header" style="margin-top: 24px;">
+                    <div class="section-title">
+                        <span>📋 各主要银行十五年获奖结构全景诊断底表（含形态画像与深度评语）</span>
+                    </div>
+                    <div class="search-box" style="max-width: 280px;">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="pyramidTableSearch" class="search-input" placeholder="快速筛选银行名称..." oninput="onPyramidTableSearch(this.value)">
+                    </div>
+                </div>
+
+                <!-- Comprehensive Analysis Table -->
+                <div style="overflow-x: auto; max-height: 520px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                    <table class="mini-table pyramid-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45px; text-align:center;">序号</th>
+                                <th style="width: 140px;">金融机构标准名称</th>
+                                <th style="width: 110px;">机构类别</th>
+                                <th style="width: 75px; text-align:right;">15年总项</th>
+                                <th style="width: 75px; text-align:right;">综合积分</th>
+                                <th style="width: 140px;">高阶奖项 (特/一/二) 占比</th>
+                                <th style="width: 130px;">三等奖占比</th>
+                                <th style="width: 60px; text-align:center;">微创新</th>
+                                <th style="width: 150px; text-align:center;">奖项穿透分布 (特/一/二/三)</th>
+                                <th style="width: 160px;">结构形态画像</th>
+                                <th style="min-width: 280px;">深度诊断与特征评语</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pyramidTableBody"></tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Section: Grid of 2 Charts (Sankey & Co-application) -->
@@ -2063,7 +2409,1071 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
                 }).join('');
             })();
 
+            // 8. PYRAMID / INVERTED PYRAMID HISTORICAL AWARD STRUCTURE ANALYSIS
+            (function() {
+                const dom = document.getElementById('chartPyramidDist');
+                if (!dom) return;
+                chartPyramidInstance = echarts.init(dom);
+                chartInstances.push(chartPyramidInstance);
+                updatePyramidChartAndTable();
+            })();
+
             window.addEventListener('resize', resizeAllCharts);
+        }
+
+        // -------------------------------------------------------------
+        // PYRAMID / INVERTED PYRAMID ANALYSIS DATA & CONTROLLER
+        // -------------------------------------------------------------
+        let pyramidCurrentGroup = 'ALL';
+        let pyramidCurrentMode = 'dual'; // 'dual', 'ratio', or 'count'
+        let pyramidCurrentSort = 'highPct_desc';
+        let pyramidSearchKeyword = '';
+        let chartPyramidInstance = null;
+
+        const bankPyramidData = [
+            // 国有大型商业银行 (6家)
+            {
+                org: "中国工商银行", category: "国有大型商业银行", group: "BIG6",
+                total: 112, score: 263.0, sp: 2, p1: 16, p2: 69, p3: 25, micro: 0,
+                high: 87, highPct: 77.7, p3Pct: 22.3,
+                archetype: "👑 高阶绝对引领型 / 航母级基座", archetypeType: "leading", badgeClass: "badge-leading",
+                comment: "二等及以上高阶奖项占比高达77.7%，一等/特等斩获18项冠绝全行业。呈现极其坚固的高阶中坚结构，重大核心系统下移与国家级金融科技工程占据绝对主导。"
+            },
+            {
+                org: "中国建设银行", category: "国有大型商业银行", group: "BIG6",
+                total: 90, score: 186.0, sp: 1, p1: 10, p2: 47, p3: 32, micro: 0,
+                high: 58, highPct: 64.4, p3Pct: 35.6,
+                archetype: "🏛️ 高阶攻坚引领型 / 战略支柱", archetypeType: "leading", badgeClass: "badge-leading",
+                comment: "高阶奖项占比超64%，特等/一等累计11项，以“新一代核心系统”和“主机全量下移”等硬核战略重器为代表，技术成色与工程量级极高。"
+            },
+            {
+                org: "中国农业银行", category: "国有大型商业银行", group: "BIG6",
+                total: 114, score: 216.0, sp: 0, p1: 11, p2: 58, p3: 45, micro: 0,
+                high: 69, highPct: 60.5, p3Pct: 39.5,
+                archetype: "🛡️ 稳健中枢型 / 骨干中坚", archetypeType: "leading", badgeClass: "badge-leading",
+                comment: "总获奖量全行业领先，高阶占比达60.5%，二等奖形成极为厚实的中枢支撑（58项），兼具广阔业务覆盖与重大技术创新纵深。"
+            },
+            {
+                org: "中国银行", category: "国有大型商业银行", group: "BIG6",
+                total: 108, score: 212.0, sp: 1, p1: 12, p2: 47, p3: 48, micro: 0,
+                high: 60, highPct: 55.6, p3Pct: 44.4,
+                archetype: "⚖️ 均衡全球协同型 / 骨干领航", archetypeType: "balanced", badgeClass: "badge-balanced",
+                comment: "15年稳获108项大奖，高阶与基座各半（55.6% vs 44.4%），特等/一等达13项，展现了全球化多中心多活与企业级架构转型的均衡实力。"
+            },
+            {
+                org: "交通银行", category: "国有大型商业银行", group: "BIG6",
+                total: 96, score: 156.0, sp: 0, p1: 7, p2: 32, p3: 57, micro: 0,
+                high: 39, highPct: 40.6, p3Pct: 59.4,
+                archetype: "📐 基座宽展型 / 骨干蓄势", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "三等奖占比近60%，基座广泛；近年来在普惠金融与核心架构领域斩获多项一等奖，正向中高阶加速跃迁。"
+            },
+            {
+                org: "中国邮政储蓄银行", category: "国有大型商业银行", group: "BIG6",
+                total: 51, score: 80.0, sp: 0, p1: 3, p2: 17, p3: 31, micro: 0,
+                high: 20, highPct: 39.2, p3Pct: 60.8,
+                archetype: "🧱 宽基蓄力型 / 局部突破", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "三等奖占60.8%，底座较厚；近几年凭借新一代个人与对公分布式核心攻坚连续斩获一等奖，高端技术转型势头强劲。"
+            },
+
+            // 全国性股份制商业银行 (12家)
+            {
+                org: "招商银行", category: "全国性股份制银行", group: "SHARE",
+                total: 60, score: 96.0, sp: 0, p1: 2, p2: 28, p3: 30, micro: 0,
+                high: 30, highPct: 50.0, p3Pct: 50.0,
+                archetype: "🎯 敏捷均衡型 / 中坚主导", archetypeType: "balanced", badgeClass: "badge-balanced",
+                comment: "股份行中高阶结构最健康的代表之一，高阶与三等各占50%，二等奖达28项形成强大骨干主力，轻型敏捷与零售科技优势突出。"
+            },
+            {
+                org: "中信银行", category: "全国性股份制银行", group: "SHARE",
+                total: 74, score: 121.0, sp: 0, p1: 4, p2: 31, p3: 39, micro: 0,
+                high: 35, highPct: 47.3, p3Pct: 52.7,
+                archetype: "📈 过渡平缓型 / 全面发力", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "股份行中一等奖数量最多（4项，含全栈云原生苍穹工程），高阶占比47.3%，呈现中高阶稳步抬升、结构持续优化的良好形态。"
+            },
+            {
+                org: "中国民生银行", category: "全国性股份制银行", group: "SHARE",
+                total: 46, score: 67.0, sp: 0, p1: 0, p2: 21, p3: 25, micro: 0,
+                high: 21, highPct: 45.7, p3Pct: 54.3,
+                archetype: "🛡️ 腰部蓄力型 / 亟待破局", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "二等奖占比达45.7%表现扎实，但15年一等奖仍未破零，颠覆性企业级标杆工程有待突破提升。"
+            },
+            {
+                org: "平安银行", category: "全国性股份制银行", group: "SHARE",
+                total: 51, score: 75.0, sp: 0, p1: 1, p2: 20, p3: 30, micro: 0,
+                high: 21, highPct: 41.2, p3Pct: 58.8,
+                archetype: "⚙️ 场景敏捷型 / 待冲高阶", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "二等奖占比近40%，聚焦零售智能化与供应链金融创新，但一等奖斩获偏少，待向企业级底座升维。"
+            },
+            {
+                org: "中国光大银行", category: "全国性股份制银行", group: "SHARE",
+                total: 85, score: 128.0, sp: 0, p1: 3, p2: 31, p3: 51, micro: 0,
+                high: 34, highPct: 40.0, p3Pct: 60.0,
+                archetype: "🔲 宽基拓展型 / 中坚稳固", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "股份行总获奖量第一（85项），三等奖占60%，在财富管理与便民缴费等场景广泛开花，二等与一等保持稳定输出。"
+            },
+            {
+                org: "华夏银行", category: "全国性股份制银行", group: "SHARE",
+                total: 59, score: 84.0, sp: 0, p1: 1, p2: 21, p3: 37, micro: 0,
+                high: 22, highPct: 37.3, p3Pct: 62.7,
+                archetype: "🔻 倒金字塔偏重型 / 点状突破", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比达62.7%，一等奖仅1项（量子保密通信），显现出基层底座膨胀、中高阶旗舰项目储备相对不足的特征。"
+            },
+            {
+                org: "兴业银行", category: "全国性股份制银行", group: "SHARE",
+                total: 55, score: 73.0, sp: 0, p1: 0, p2: 18, p3: 37, micro: 0,
+                high: 18, highPct: 32.7, p3Pct: 67.3,
+                archetype: "⚠️ 头部缺失倒金字塔 / 亟待破冰", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比达67.3%，15年一等奖仍未破零，中高端战略性科技工程明显欠缺，亟需打造标杆级核心技术工程打破瓶颈。"
+            },
+            {
+                org: "浙商银行", category: "全国性股份制银行", group: "SHARE",
+                total: 16, score: 21.0, sp: 0, p1: 0, p2: 5, p3: 11, micro: 0,
+                high: 5, highPct: 31.3, p3Pct: 68.8,
+                archetype: "🧱 区域特色型 / 倒金字塔初显", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "获奖总量偏低，三等奖占近69%，一等奖未破零，主要依托供应链金融等局部特色业务参评，尚处体系化积累阶段。"
+            },
+            {
+                org: "广发银行", category: "全国性股份制银行", group: "SHARE",
+                total: 38, score: 52.0, sp: 0, p1: 1, p2: 10, p3: 27, micro: 0,
+                high: 11, highPct: 28.9, p3Pct: 71.1,
+                archetype: "⚠️ 典型倒金字塔 / 基层碎步型", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比超71%，高阶不足29%，整体奖项结构呈倒金字塔态势，单点微调多、全行系统性战略大作稀缺。"
+            },
+            {
+                org: "上海浦东发展银行", category: "全国性股份制银行", group: "SHARE",
+                total: 63, score: 82.5, sp: 0, p1: 1, p2: 16, p3: 45, micro: 1,
+                high: 17, highPct: 27.0, p3Pct: 71.4,
+                archetype: "⚠️ 典型倒金字塔 / 碎片化偏重型", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比高达71.4%，高阶仅27.0%，15年间仅获1项一等奖（2024年信用卡核心重构），倒金字塔与底部臃肿特征显著，暴露出长期以来科技立项碎片化、缺乏颠覆性企业级战略重器的硬伤。"
+            },
+            {
+                org: "恒丰银行", category: "全国性股份制银行", group: "SHARE",
+                total: 18, score: 22.0, sp: 0, p1: 0, p2: 4, p3: 14, micro: 0,
+                high: 4, highPct: 22.2, p3Pct: 77.8,
+                archetype: "⚠️ 极端倒金字塔 / 基础探索型", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比高达77.8%，高阶仅22.2%，研发投入与成果储备严重偏向基础运维与外围场景，缺乏硬核骨干项目。"
+            },
+            {
+                org: "渤海银行", category: "全国性股份制银行", group: "SHARE",
+                total: 5, score: 5.0, sp: 0, p1: 0, p2: 0, p3: 5, micro: 0,
+                high: 0, highPct: 0.0, p3Pct: 100.0,
+                archetype: "🪨 单一扁平底层型 / 尚待起步", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "15年仅获5项三等奖，高阶奖项为零，在全国性股份制银行中科技综合创新竞争力相对滞后。"
+            },
+
+            // 央行直属与政策性/金融基础设施 (7家)
+            {
+                org: "中国外汇交易中心", category: "金融基础设施与监管直属", group: "INFRA",
+                total: 33, score: 53.5, sp: 0, p1: 1, p2: 17, p3: 14, micro: 1,
+                high: 18, highPct: 54.5, p3Pct: 42.4,
+                archetype: "💎 极速交易中坚型 / 高质中枢", archetypeType: "balanced", badgeClass: "badge-balanced",
+                comment: "二等奖占比达51.5%，聚焦银行间市场本外币交易、高频低时延撮合核心技术，高阶比例显著优于普通机构。"
+            },
+            {
+                org: "中国银联", category: "金融基础设施与监管直属", group: "INFRA",
+                total: 80, score: 135.0, sp: 1, p1: 2, p2: 38, p3: 39, micro: 0,
+                high: 41, highPct: 51.2, p3Pct: 48.8,
+                archetype: "🌐 转接清算中枢型 / 结构均衡", archetypeType: "balanced", badgeClass: "badge-balanced",
+                comment: "二等奖与三等奖高度均衡（各近50%），以全国核心交换架构、金融IC卡生态与转接清算算法为骨干。"
+            },
+            {
+                org: "中国人民银行", category: "金融基础设施与监管直属", group: "INFRA",
+                total: 124, score: 240.0, sp: 2, p1: 13, p2: 47, p3: 60, micro: 2,
+                high: 62, highPct: 50.0, p3Pct: 48.4,
+                archetype: "🏛️ 国家金融基建领航型 / 兼收并蓄", archetypeType: "balanced", badgeClass: "badge-balanced",
+                comment: "国家级清算、征信、监管与数字人民币底座全方位布局，特等与一等占12%，既有战略宏构亦有分支行泛在应用。"
+            },
+            {
+                org: "国家开发银行", category: "政策性银行", group: "INFRA",
+                total: 76, score: 108.0, sp: 0, p1: 1, p2: 28, p3: 47, micro: 0,
+                high: 29, highPct: 38.2, p3Pct: 61.8,
+                archetype: "📐 政策性宽基型 / 二等中坚", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "政策性银行排头兵，三等奖占61.8%，二等奖28项支撑政策性信贷与全球债券融资业务。"
+            },
+            {
+                org: "上海清算所", category: "金融基础设施与监管直属", group: "INFRA",
+                total: 17, score: 22.5, sp: 0, p1: 0, p2: 6, p3: 10, micro: 1,
+                high: 6, highPct: 35.3, p3Pct: 58.8,
+                archetype: "🔲 集中清算专业型 / 稳健蓄势", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "专注于大宗商品与衍生品中央对手方清算，成果集中在二三等奖。"
+            },
+            {
+                org: "中国农业发展银行", category: "政策性银行", group: "INFRA",
+                total: 29, score: 35.0, sp: 0, p1: 0, p2: 6, p3: 23, micro: 0,
+                high: 6, highPct: 20.7, p3Pct: 79.3,
+                archetype: "⚠️ 明显倒金字塔 / 支农基座型", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占近80%，高阶仅20.7%且无一等奖，技术立项多偏向农村金融与粮食收购分散场景。"
+            },
+            {
+                org: "中国进出口银行", category: "政策性银行", group: "INFRA",
+                total: 11, score: 14.5, sp: 0, p1: 1, p2: 0, p3: 9, micro: 1,
+                high: 1, highPct: 9.1, p3Pct: 81.8,
+                archetype: "⚡ 点状两极型 / 待成体系", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "样本量较小，偶有一等奖亮点，但其余超80%由三等奖构成，整体科技技术体系尚在构筑中。"
+            },
+
+            // 代表性头部城商行对照组 (4家)
+            {
+                org: "江苏银行", category: "头部城市商业银行", group: "CITY",
+                total: 3, score: 5.0, sp: 0, p1: 0, p2: 2, p3: 1, micro: 0,
+                high: 2, highPct: 66.7, p3Pct: 33.3,
+                archetype: "🎯 精准点状攻坚型", archetypeType: "leading", badgeClass: "badge-leading",
+                comment: "参评体量较小，重点项目命中率高，二等奖占比突出。"
+            },
+            {
+                org: "北京银行", category: "头部城市商业银行", group: "CITY",
+                total: 13, score: 18.0, sp: 0, p1: 0, p2: 5, p3: 8, micro: 0,
+                high: 5, highPct: 38.5, p3Pct: 61.5,
+                archetype: "🏙️ 城商行领跑型 / 宽基筑底", archetypeType: "transitional", badgeClass: "badge-transitional",
+                comment: "城商行中获奖总量与积分均列前茅，二等奖斩获5项，在区域性银行中展现了坚实的科技沉淀。"
+            },
+            {
+                org: "上海银行", category: "头部城市商业银行", group: "CITY",
+                total: 12, score: 14.0, sp: 0, p1: 0, p2: 2, p3: 10, micro: 0,
+                high: 2, highPct: 16.7, p3Pct: 83.3,
+                archetype: "⚠️ 显著倒金字塔 / 基层偏重", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "三等奖占比超过83%，高阶仅2项，呈现出鲜明的基层点状创新多、全行级技术重器欠缺的倒金字塔特征。"
+            },
+            {
+                org: "宁波银行", category: "头部城市商业银行", group: "CITY",
+                total: 7, score: 8.0, sp: 0, p1: 0, p2: 1, p3: 6, micro: 0,
+                high: 1, highPct: 14.3, p3Pct: 85.7,
+                archetype: "🧱 单一基座型 / 待冲高阶", archetypeType: "inverted", badgeClass: "badge-inverted",
+                comment: "以分散场景应用为主，高阶成果储备较薄弱，三等奖占85.7%。"
+            }
+        ];
+
+        function filterPyramidGroup(group) {
+            pyramidCurrentGroup = group;
+            document.querySelectorAll('#pyramidOrgGroupTabs .btn-pyramid-tab').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-filter') === group);
+            });
+            updatePyramidChartAndTable();
+        }
+
+        function setPyramidMode(mode) {
+            pyramidCurrentMode = mode;
+            const btnDual = document.getElementById('btnPyramidDual');
+            const btnRatio = document.getElementById('btnPyramidRatio');
+            const btnCount = document.getElementById('btnPyramidCount');
+            if (btnDual) btnDual.classList.toggle('active', mode === 'dual');
+            if (btnRatio) btnRatio.classList.toggle('active', mode === 'ratio');
+            if (btnCount) btnCount.classList.toggle('active', mode === 'count');
+            updatePyramidChartAndTable();
+        }
+
+        function changePyramidSort(sortKey) {
+            pyramidCurrentSort = sortKey;
+            updatePyramidChartAndTable();
+        }
+
+        function onPyramidTableSearch(val) {
+            pyramidSearchKeyword = (val || '').trim().toLowerCase();
+            renderPyramidTable();
+        }
+
+        function getFilteredAndSortedPyramidData() {
+            let list = bankPyramidData.slice();
+            if (pyramidCurrentGroup !== 'ALL') {
+                list = list.filter(b => b.group === pyramidCurrentGroup);
+            }
+            if (pyramidCurrentSort === 'highPct_desc') {
+                list.sort((a, b) => b.highPct - a.highPct || b.total - a.total);
+            } else if (pyramidCurrentSort === 'highPct_asc') {
+                list.sort((a, b) => a.highPct - b.highPct || a.total - b.total);
+            } else if (pyramidCurrentSort === 'total_desc') {
+                list.sort((a, b) => b.total - a.total || b.highPct - a.highPct);
+            } else if (pyramidCurrentSort === 'score_desc') {
+                list.sort((a, b) => b.score - a.score || b.total - a.total);
+            } else if (pyramidCurrentSort === 'p3Pct_desc') {
+                list.sort((a, b) => b.p3Pct - a.p3Pct || b.total - a.total);
+            }
+            return list;
+        }
+
+        function updatePyramidChartAndTable() {
+            renderPyramidChart();
+            renderPyramidTable();
+        }
+
+        function renderPyramidChart() {
+            if (!chartPyramidInstance) return;
+            const list = getFilteredAndSortedPyramidData();
+            const dom = document.getElementById('chartPyramidDist');
+            if (dom) {
+                const targetHeight = Math.max(420, list.length * 28 + 110);
+                dom.style.height = targetHeight + 'px';
+                chartPyramidInstance.resize();
+            }
+
+            const orgNames = list.map(d => d.org);
+            const orgTotalMap = new Map(list.map(d => [d.org, d.total]));
+
+            // Relative percentage data for 100% stacked
+            const spRatioData = list.map(d => Number((d.sp / d.total * 100).toFixed(1)));
+            const p1RatioData = list.map(d => Number((d.p1 / d.total * 100).toFixed(1)));
+            const p2RatioData = list.map(d => Number((d.p2 / d.total * 100).toFixed(1)));
+            const p3RatioData = list.map(d => Number((d.p3 / d.total * 100).toFixed(1)));
+            const microRatioData = list.map(d => Number((d.micro / d.total * 100).toFixed(1)));
+
+            // Absolute count data
+            const totalCountData = list.map(d => d.total);
+            const spCountData = list.map(d => d.sp);
+            const p1CountData = list.map(d => d.p1);
+            const p2CountData = list.map(d => d.p2);
+            const p3CountData = list.map(d => d.p3);
+            const microCountData = list.map(d => d.micro);
+
+            // Rich Y-axis label formatter with institution name and total count
+            const yAxisLabelConfig = {
+                formatter: function(val) {
+                    const tot = orgTotalMap.get(val);
+                    return tot !== undefined ? `{name|${val}} {num|(${tot}项)}` : val;
+                },
+                rich: {
+                    name: {
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: '#0f172a'
+                    },
+                    num: {
+                        fontSize: 11,
+                        fontWeight: 'bold',
+                        color: '#2563eb'
+                    }
+                }
+            };
+
+            // Shared Comprehensive Tooltip Config
+            const tooltipConfig = {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                },
+                backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                borderColor: '#cbd5e1',
+                borderWidth: 1,
+                padding: [12, 14],
+                textStyle: { color: '#0f172a' },
+                extraCssText: 'box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); border-radius: 8px; max-width: 400px;',
+                formatter: params => {
+                    if (!params || !params.length) return '';
+                    const idx = params[0].dataIndex;
+                    const d = list[idx];
+                    if (!d) return '';
+
+                    let res = `<div style="font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+                        <span>${d.org}</span>
+                        <span style="font-size:11px;font-weight:normal;color:#64748b;background:#f1f5f9;padding:2px 7px;border-radius:4px;">${d.category}</span>
+                    </div>`;
+
+                    res += `<div style="display:flex;gap:12px;margin-bottom:8px;padding:6px 10px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">
+                        <div style="font-size:12px;color:#1e3a8a;"><strong>15年总获奖</strong>: <span style="font-size:14px;font-weight:900;color:#1e3a8a;">${d.total}</span> 项</div>
+                        <div style="font-size:12px;color:#0f172a;"><strong>加权综合积分</strong>: <span style="font-size:14px;font-weight:900;color:#0f172a;">${d.score.toFixed(1)}</span> 分</div>
+                    </div>`;
+
+                    res += `<div style="display:flex;gap:6px;margin-bottom:8px;">
+                        <span style="font-size:11px;color:#15803d;background:#dcfce7;padding:3px 8px;border-radius:4px;font-weight:bold;">高阶 (特/一/二): ${d.high}项 (${d.highPct}%)</span>
+                        <span style="font-size:11px;color:#991b1b;background:#fee2e2;padding:3px 8px;border-radius:4px;font-weight:bold;">三等奖基座: ${d.p3}项 (${d.p3Pct}%)</span>
+                    </div>`;
+
+                    res += `<table style="width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.7;margin-bottom:6px;">
+                        <thead>
+                            <tr style="color:#64748b;border-bottom:1px solid #e2e8f0;font-size:10.5px;">
+                                <th style="text-align:left;padding-bottom:2px;">奖项等级</th>
+                                <th style="text-align:right;padding-bottom:2px;">项目数</th>
+                                <th style="text-align:right;padding-bottom:2px;">相对占比</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${d.sp > 0 ? `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#d97706;margin-right:6px;"></span>特等奖</td><td style="text-align:right;font-weight:bold;">${d.sp} 项</td><td style="text-align:right;color:#d97706;font-weight:bold;">${(d.sp/d.total*100).toFixed(1)}%</td></tr>` : ''}
+                            ${d.p1 > 0 ? `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#059669;margin-right:6px;"></span>一等奖</td><td style="text-align:right;font-weight:bold;">${d.p1} 项</td><td style="text-align:right;color:#059669;font-weight:bold;">${(d.p1/d.total*100).toFixed(1)}%</td></tr>` : ''}
+                            <tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#0284c7;margin-right:6px;"></span>二等奖</td><td style="text-align:right;font-weight:bold;">${d.p2} 项</td><td style="text-align:right;color:#0284c7;font-weight:bold;">${(d.p2/d.total*100).toFixed(1)}%</td></tr>
+                            <tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-right:6px;"></span>三等奖</td><td style="text-align:right;font-weight:bold;">${d.p3} 项</td><td style="text-align:right;color:#475569;font-weight:bold;">${(d.p3/d.total*100).toFixed(1)}%</td></tr>
+                            ${d.micro > 0 ? `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7c3aed;margin-right:6px;"></span>微创新/专项奖</td><td style="text-align:right;font-weight:bold;">${d.micro} 项</td><td style="text-align:right;color:#7c3aed;font-weight:bold;">${(d.micro/d.total*100).toFixed(1)}%</td></tr>` : ''}
+                        </tbody>
+                    </table>`;
+
+                    res += `<hr style="margin:6px 0;border:none;border-top:1px solid #e2e8f0;"/>`;
+                    res += `<div style="margin-top:4px;"><span class="archetype-badge ${d.badgeClass}" style="font-size:10.5px;">${d.archetype}</span></div>`;
+                    res += `<div style="font-size:11px;color:#475569;margin-top:4px;line-height:1.45;">${d.comment}</div>`;
+                    return res;
+                }
+            };
+
+            let option;
+
+            // ==========================================
+            // MODE 1: DUAL PANORAMIC (规模与结构兼备) - 默认
+            // ==========================================
+            if (pyramidCurrentMode === 'dual') {
+                option = {
+                    tooltip: tooltipConfig,
+                    axisPointer: {
+                        type: 'shadow',
+                        link: [{ yAxisIndex: 'all' }]
+                    },
+                    title: [
+                        {
+                            text: '📊 各机构 15 年获奖总规模 (体量对比)',
+                            left: '175px',
+                            top: '12px',
+                            textStyle: { fontSize: 13, fontWeight: '800', color: '#1e3a8a' }
+                        },
+                        {
+                            text: '📐 奖项梯队 100% 相对结构占比 (形态特征分析)',
+                            left: '52%',
+                            top: '12px',
+                            textStyle: { fontSize: 13, fontWeight: '800', color: '#0f172a' }
+                        }
+                    ],
+                    legend: {
+                        top: '12px',
+                        right: '45px',
+                        itemGap: 12,
+                        itemWidth: 14,
+                        itemHeight: 10,
+                        selectedMode: false,
+                        textStyle: { fontSize: 11, color: '#334155', fontWeight: 'bold' },
+                        data: ['特等奖', '一等奖', '二等奖', '三等奖', '微创新/专项奖']
+                    },
+                    grid: [
+                        // Left Grid: 规模体量柱状图
+                        {
+                            left: '175px',
+                            right: '54%',
+                            top: '55px',
+                            bottom: '35px'
+                        },
+                        // Right Grid: 100% 相对结构堆叠图
+                        {
+                            left: '52%',
+                            right: '45px',
+                            top: '55px',
+                            bottom: '35px'
+                        }
+                    ],
+                    xAxis: [
+                        // Left xAxis
+                        {
+                            gridIndex: 0,
+                            type: 'value',
+                            name: '总获奖数 (项)',
+                            nameLocation: 'end',
+                            nameGap: 6,
+                            nameTextStyle: { color: '#1e3a8a', fontWeight: 'bold', fontSize: 11 },
+                            axisLabel: { color: '#64748b', fontWeight: '600' },
+                            splitLine: { lineStyle: { type: 'dashed', color: '#e2e8f0' } }
+                        },
+                        // Right xAxis
+                        {
+                            gridIndex: 1,
+                            type: 'value',
+                            min: 0,
+                            max: 100,
+                            name: '相对占比 (%)',
+                            nameLocation: 'end',
+                            nameGap: 6,
+                            nameTextStyle: { color: '#0f172a', fontWeight: 'bold', fontSize: 11 },
+                            axisLabel: { color: '#64748b', fontWeight: '600', formatter: '{value}%' },
+                            splitLine: { lineStyle: { type: 'dashed', color: '#e2e8f0' } }
+                        }
+                    ],
+                    yAxis: [
+                        // Left yAxis (机构名 + 数量富文本指示)
+                        {
+                            gridIndex: 0,
+                            type: 'category',
+                            inverse: true,
+                            data: orgNames,
+                            axisLabel: yAxisLabelConfig,
+                            axisTick: { show: false },
+                            axisLine: { lineStyle: { color: '#cbd5e1' } }
+                        },
+                        // Right yAxis (隐藏标签，严格对齐)
+                        {
+                            gridIndex: 1,
+                            type: 'category',
+                            inverse: true,
+                            data: orgNames,
+                            axisLabel: { show: false },
+                            axisTick: { show: false },
+                            axisLine: { lineStyle: { color: '#cbd5e1' } }
+                        }
+                    ],
+                    series: [
+                        // Left Grid: 规模体量柱
+                        {
+                            name: '15年获奖总数',
+                            type: 'bar',
+                            xAxisIndex: 0,
+                            yAxisIndex: 0,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#2563eb' },
+                                    { offset: 1, color: '#60a5fa' }
+                                ]),
+                                borderRadius: [0, 4, 4, 0]
+                            },
+                            label: {
+                                show: true,
+                                position: 'right',
+                                formatter: '{c}项',
+                                fontSize: 11,
+                                fontWeight: 'bold',
+                                color: '#1e3a8a'
+                            },
+                            data: totalCountData
+                        },
+                        // Right Grid: 100% 结构堆叠
+                        {
+                            name: '特等奖',
+                            type: 'bar',
+                            stack: 'structure_stack',
+                            xAxisIndex: 1,
+                            yAxisIndex: 1,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#d97706' }, { offset: 1, color: '#f59e0b' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: spRatioData
+                        },
+                        {
+                            name: '一等奖',
+                            type: 'bar',
+                            stack: 'structure_stack',
+                            xAxisIndex: 1,
+                            yAxisIndex: 1,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#059669' }, { offset: 1, color: '#10b981' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4.5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p1RatioData
+                        },
+                        {
+                            name: '二等奖',
+                            type: 'bar',
+                            stack: 'structure_stack',
+                            xAxisIndex: 1,
+                            yAxisIndex: 1,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#0284c7' }, { offset: 1, color: '#38bdf8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p2RatioData
+                        },
+                        {
+                            name: '三等奖',
+                            type: 'bar',
+                            stack: 'structure_stack',
+                            xAxisIndex: 1,
+                            yAxisIndex: 1,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#64748b' }, { offset: 1, color: '#94a3b8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p3RatioData
+                        },
+                        {
+                            name: '微创新/专项奖',
+                            type: 'bar',
+                            stack: 'structure_stack',
+                            xAxisIndex: 1,
+                            yAxisIndex: 1,
+                            barWidth: 15,
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#7c3aed' }, { offset: 1, color: '#c084fc' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: microRatioData
+                        }
+                    ]
+                };
+            }
+            // ==========================================
+            // MODE 2: RATIO ONLY (100% 相对结构占比堆叠)
+            // ==========================================
+            else if (pyramidCurrentMode === 'ratio') {
+                option = {
+                    tooltip: tooltipConfig,
+                    title: {
+                        text: '📐 各主要银行十五年获奖结构 100% 相对占比堆叠 (纯形态分析)',
+                        left: '175px',
+                        top: '12px',
+                        textStyle: { fontSize: 13, fontWeight: '800', color: '#0f172a' }
+                    },
+                    legend: {
+                        top: '12px',
+                        right: '45px',
+                        selectedMode: false,
+                        textStyle: { fontSize: 11.5, color: '#334155', fontWeight: 'bold' },
+                        data: ['特等奖', '一等奖', '二等奖', '三等奖', '微创新/专项奖']
+                    },
+                    grid: {
+                        left: '175px',
+                        right: '45px',
+                        top: '52px',
+                        bottom: '25px'
+                    },
+                    xAxis: {
+                        type: 'value',
+                        name: '占比 (%)',
+                        max: 100,
+                        axisLabel: { color: '#64748b', fontWeight: '600', formatter: '{value}%' },
+                        splitLine: { lineStyle: { type: 'dashed', color: '#e2e8f0' } }
+                    },
+                    yAxis: {
+                        type: 'category',
+                        inverse: true,
+                        data: orgNames,
+                        axisLabel: yAxisLabelConfig,
+                        axisTick: { show: false },
+                        axisLine: { lineStyle: { color: '#cbd5e1' } }
+                    },
+                    series: [
+                        {
+                            name: '特等奖',
+                            type: 'bar',
+                            stack: 'total',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#d97706' }, { offset: 1, color: '#f59e0b' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: spRatioData
+                        },
+                        {
+                            name: '一等奖',
+                            type: 'bar',
+                            stack: 'total',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#059669' }, { offset: 1, color: '#10b981' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4.5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p1RatioData
+                        },
+                        {
+                            name: '二等奖',
+                            type: 'bar',
+                            stack: 'total',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#0284c7' }, { offset: 1, color: '#38bdf8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p2RatioData
+                        },
+                        {
+                            name: '三等奖',
+                            type: 'bar',
+                            stack: 'total',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#64748b' }, { offset: 1, color: '#94a3b8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 5 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p3RatioData
+                        },
+                        {
+                            name: '微创新/专项奖',
+                            type: 'bar',
+                            stack: 'total',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#7c3aed' }, { offset: 1, color: '#c084fc' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 4 ? p.value + '%' : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: microRatioData
+                        }
+                    ]
+                };
+            }
+            // ==========================================
+            // MODE 3: COUNT ONLY (绝对数量堆叠分布)
+            // ==========================================
+            else if (pyramidCurrentMode === 'count') {
+                option = {
+                    tooltip: tooltipConfig,
+                    title: {
+                        text: '📈 各主要银行十五年获奖绝对数量堆叠分布 (纯规模体量)',
+                        left: '175px',
+                        top: '12px',
+                        textStyle: { fontSize: 13, fontWeight: '800', color: '#1e3a8a' }
+                    },
+                    legend: {
+                        top: '12px',
+                        right: '55px',
+                        selectedMode: true,
+                        textStyle: { fontSize: 11.5, color: '#334155', fontWeight: 'bold' },
+                        data: ['特等奖', '一等奖', '二等奖', '三等奖', '微创新/专项奖']
+                    },
+                    grid: {
+                        left: '175px',
+                        right: '55px',
+                        top: '52px',
+                        bottom: '25px'
+                    },
+                    xAxis: {
+                        type: 'value',
+                        name: '项目数 (项)',
+                        axisLabel: { color: '#64748b', fontWeight: '600' },
+                        splitLine: { lineStyle: { type: 'dashed', color: '#e2e8f0' } }
+                    },
+                    yAxis: {
+                        type: 'category',
+                        inverse: true,
+                        data: orgNames,
+                        axisLabel: yAxisLabelConfig,
+                        axisTick: { show: false },
+                        axisLine: { lineStyle: { color: '#cbd5e1' } }
+                    },
+                    series: [
+                        {
+                            name: '特等奖',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#d97706' }, { offset: 1, color: '#f59e0b' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value > 0 ? p.value : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: spCountData
+                        },
+                        {
+                            name: '一等奖',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#059669' }, { offset: 1, color: '#10b981' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value > 0 ? p.value : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p1CountData
+                        },
+                        {
+                            name: '二等奖',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#0284c7' }, { offset: 1, color: '#38bdf8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 2 ? p.value : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p2CountData
+                        },
+                        {
+                            name: '三等奖',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#64748b' }, { offset: 1, color: '#94a3b8' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value >= 2 ? p.value : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: p3CountData
+                        },
+                        {
+                            name: '微创新/专项奖',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            emphasis: { focus: 'series' },
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                                    { offset: 0, color: '#7c3aed' }, { offset: 1, color: '#c084fc' }
+                                ])
+                            },
+                            label: {
+                                show: true, position: 'inside',
+                                formatter: p => p.value > 0 ? p.value : '',
+                                fontSize: 10, color: '#ffffff', fontWeight: 'bold'
+                            },
+                            data: microCountData
+                        },
+                        // 条形末端直接标识 15 年总获奖项数
+                        {
+                            name: '总量指示',
+                            type: 'bar',
+                            stack: 'total_count_stack',
+                            itemStyle: { color: 'transparent' },
+                            emphasis: { disabled: true },
+                            tooltip: { show: false },
+                            label: {
+                                show: true,
+                                position: 'right',
+                                formatter: p => list[p.dataIndex].total + '项',
+                                fontSize: 11,
+                                fontWeight: 'bold',
+                                color: '#1e3a8a'
+                            },
+                            data: new Array(list.length).fill(0)
+                        }
+                    ]
+                };
+            }
+
+            chartPyramidInstance.setOption(option, true);
+        }
+
+        const PYRAMID_ORG_ALIASES = {
+            '工行': '中国工商银行', '工商': '中国工商银行',
+            '建行': '中国建设银行', '建设': '中国建设银行',
+            '农行': '中国农业银行', '农业': '中国农业银行',
+            '中行': '中国银行',
+            '交行': '交通银行',
+            '邮储': '中国邮政储蓄银行',
+            '招行': '招商银行', '招商': '招商银行',
+            '浦发': '上海浦东发展银行', '浦发银行': '上海浦东发展银行', '浦东': '上海浦东发展银行',
+            '中信': '中信银行',
+            '光大': '中国光大银行',
+            '民生': '中国民生银行',
+            '广发': '广发银行',
+            '平安': '平安银行',
+            '华夏': '华夏银行',
+            '兴业': '兴业银行',
+            '浙商': '浙商银行',
+            '恒丰': '恒丰银行',
+            '渤海': '渤海银行',
+            '央行': '中国人民银行', '人行': '中国人民银行',
+            '银联': '中国银联',
+            '外汇交易中心': '中国外汇交易中心',
+            '国开行': '国家开发银行',
+            '上清所': '上海清算所',
+            '农发行': '中国农业发展银行',
+            '口行': '中国进出口银行', '进出口': '中国进出口银行'
+        };
+
+        function renderPyramidTable() {
+            const tbody = document.getElementById('pyramidTableBody');
+            if (!tbody) return;
+
+            let list = getFilteredAndSortedPyramidData();
+            if (pyramidSearchKeyword) {
+                list = list.filter(b => {
+                    const orgLower = b.org.toLowerCase();
+                    const catLower = b.category.toLowerCase();
+                    if (orgLower.includes(pyramidSearchKeyword) || catLower.includes(pyramidSearchKeyword)) {
+                        return true;
+                    }
+                    for (const [alias, standard] of Object.entries(PYRAMID_ORG_ALIASES)) {
+                        if (alias.toLowerCase().includes(pyramidSearchKeyword) && b.org === standard) {
+                            return true;
+                        }
+                    }
+                    return false;
+                });
+            }
+
+            tbody.innerHTML = list.map((d, i) => {
+                let rankBadge = `<span class="rank-num ${i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : 'rank-normal'))}">${i + 1}</span>`;
+                return `
+                <tr onmouseenter="highlightPyramidRow('${d.org}')" onmouseleave="downplayPyramidRow('${d.org}')">
+                    <td style="text-align:center;">${rankBadge}</td>
+                    <td style="font-weight:800;color:var(--primary);cursor:pointer;" onclick="focusPyramidOrg('${d.org}')">${d.org}</td>
+                    <td><span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 6px;border-radius:4px;white-space:nowrap;">${d.category}</span></td>
+                    <td style="text-align:right;font-weight:800;color:var(--primary);">${d.total}</td>
+                    <td style="text-align:right;font-weight:800;color:#0f172a;">${d.score.toFixed(1)}</td>
+                    <td>
+                        <div class="pyramid-ratio-bar-wrap">
+                            <div class="pyramid-ratio-text">
+                                <span style="color:#059669;font-weight:bold;">${d.high} 项</span>
+                                <span style="color:#059669;font-weight:bold;">${d.highPct}%</span>
+                            </div>
+                            <div class="pyramid-ratio-bar">
+                                <div class="pyramid-ratio-fill fill-high" style="width:${d.highPct}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="pyramid-ratio-bar-wrap">
+                            <div class="pyramid-ratio-text">
+                                <span style="color:#475569;font-weight:bold;">${d.p3} 项</span>
+                                <span style="color:#475569;font-weight:bold;">${d.p3Pct}%</span>
+                            </div>
+                            <div class="pyramid-ratio-bar">
+                                <div class="pyramid-ratio-fill fill-p3" style="width:${d.p3Pct}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="text-align:center;color:${d.micro > 0 ? '#7c3aed' : '#94a3b8'};font-weight:${d.micro > 0 ? '800' : 'normal'};">${d.micro || '-'}</td>
+                    <td style="text-align:center;">
+                        <div class="tier-pills-row">
+                            ${d.sp > 0 ? `<span class="tier-pill tier-sp" title="特等奖: ${d.sp}项">特${d.sp}</span>` : ''}
+                            ${d.p1 > 0 ? `<span class="tier-pill tier-p1" title="一等奖: ${d.p1}项">一${d.p1}</span>` : ''}
+                            <span class="tier-pill tier-p2" title="二等奖: ${d.p2}项">二${d.p2}</span>
+                            <span class="tier-pill tier-p3" title="三等奖: ${d.p3}项">三${d.p3}</span>
+                        </div>
+                    </td>
+                    <td><span class="archetype-badge ${d.badgeClass}">${d.archetype}</span></td>
+                    <td style="font-size:11.5px;color:#475569;line-height:1.45;">${d.comment}</td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function highlightPyramidRow(orgName) {
+            if (!chartPyramidInstance) return;
+            const list = getFilteredAndSortedPyramidData();
+            const idx = list.findIndex(d => d.org === orgName);
+            if (idx >= 0) {
+                if (pyramidCurrentMode === 'dual') {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'highlight',
+                        seriesIndex: [0, 1, 2, 3, 4, 5],
+                        dataIndex: idx
+                    });
+                } else {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'highlight',
+                        dataIndex: idx
+                    });
+                }
+            }
+        }
+
+        function downplayPyramidRow(orgName) {
+            if (!chartPyramidInstance) return;
+            const list = getFilteredAndSortedPyramidData();
+            const idx = list.findIndex(d => d.org === orgName);
+            if (idx >= 0) {
+                if (pyramidCurrentMode === 'dual') {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'downplay',
+                        seriesIndex: [0, 1, 2, 3, 4, 5],
+                        dataIndex: idx
+                    });
+                } else {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'downplay',
+                        dataIndex: idx
+                    });
+                }
+            }
+        }
+
+        function focusPyramidOrg(orgName) {
+            if (!chartPyramidInstance) return;
+            const list = getFilteredAndSortedPyramidData();
+            const idx = list.findIndex(d => d.org === orgName);
+            if (idx >= 0) {
+                if (pyramidCurrentMode === 'dual') {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'highlight',
+                        seriesIndex: [0, 1, 2, 3, 4, 5],
+                        dataIndex: idx
+                    });
+                } else {
+                    chartPyramidInstance.dispatchAction({
+                        type: 'highlight',
+                        dataIndex: idx
+                    });
+                }
+                let sIdx = 0;
+                if (pyramidCurrentMode === 'dual') {
+                    sIdx = 0;
+                } else {
+                    const d = list[idx];
+                    if (d.p2 > 0) sIdx = 2;
+                    else if (d.p3 > 0) sIdx = 3;
+                    else if (d.p1 > 0) sIdx = 1;
+                    else if (d.sp > 0) sIdx = 0;
+                    else sIdx = 4;
+                }
+                chartPyramidInstance.dispatchAction({
+                    type: 'showTip',
+                    seriesIndex: sIdx,
+                    dataIndex: idx
+                });
+            }
         }
 
         // Initial setup
